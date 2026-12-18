@@ -1,0 +1,12 @@
+{
+  "name": "c-lab-practice-arena",
+  "version": "1.0.0",
+  "description": "Tablet-friendly C Programming Lab Practice & Contest Judge powered by GCC",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

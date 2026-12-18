@@ -1,0 +1,1437 @@
+{
+  "title": "C Lab External — Full Practice Contest (1A–15C)",
+  "subtitle": "All 31 lab external questions with GCC-verified visible & hidden test cases.",
+  "durationMinutes": 180,
+  "problems": [
+    {
+      "id": "1a-simple-compound-interest",
+      "title": "1A: Simple & Compound Interest",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "1A",
+        "Basics",
+        "Math"
+      ],
+      "statement": "Read Principal (P), Rate of interest per annum (R), and Time in years (T). Calculate and print the Simple Interest (SI) and Compound Interest (CI) compounded annually.\n\nFormulas:\n- SI = (P * R * T) / 100\n- CI = P * (pow(1 + R / 100, T) - 1)",
+      "inputFormat": "Three space-separated floating-point numbers: P R T.",
+      "outputFormat": "Print two lines:\nSI = <value>\nCI = <value>\nBoth rounded to 2 decimal places.",
+      "constraints": "0 <= P <= 10^7\n0 <= R <= 100\n0 <= T <= 50",
+      "hint": "Include <math.h> for pow() and use double for better precision.",
+      "starterCode": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double p, r, t;\n    if (scanf(\"%lf %lf %lf\", &p, &r, &t) != 3) return 0;\n\n    // Compute SI and CI\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "1000 5 2\n",
+          "expected": "SI = 100.00\nCI = 102.50",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "5000 10 3\n",
+          "expected": "SI = 1500.00\nCI = 1655.00",
+          "hidden": false
+        },
+        {
+          "label": "Zero Time",
+          "input": "2500 8 0\n",
+          "expected": "SI = 0.00\nCI = 0.00",
+          "hidden": true
+        },
+        {
+          "label": "Zero Rate",
+          "input": "10000 0 5\n",
+          "expected": "SI = 0.00\nCI = 0.00",
+          "hidden": true
+        },
+        {
+          "label": "Fractional Rate & Time",
+          "input": "1500.5 7.5 2.5\n",
+          "expected": "SI = 281.34\nCI = 297.37",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "1b-operators",
+      "title": "1B: Relational, Logical & Bitwise Operators",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "1B",
+        "Basics",
+        "Operators"
+      ],
+      "statement": "Read two integers a and b and demonstrate Relational (>, <, ==, !=), Logical (&&, ||, !), and Bitwise (&, |, ^, << 1, >> 1) operators.",
+      "inputFormat": "Two space-separated integers: a b.",
+      "outputFormat": "Print the results in this exact format (1 for true, 0 for false):\na > b : <val>\na < b : <val>\na == b : <val>\na != b : <val>\na && b : <val>\na || b : <val>\n!a : <val>\na & b : <val>\na | b : <val>\na ^ b : <val>\na << 1 : <val>\na >> 1 : <val>",
+      "constraints": "0 <= a, b <= 10^6",
+      "hint": "Logical operators return 1 or 0 in C. Bitwise operators operate bit-by-bit on the integer representations.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 0;\n\n    // Print relational, logical, and bitwise operator results\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5 3\n",
+          "expected": "a > b : 1\na < b : 0\na == b : 0\na != b : 1\na && b : 1\na || b : 1\n!a : 0\na & b : 1\na | b : 7\na ^ b : 6\na << 1 : 10\na >> 1 : 2",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "0 7\n",
+          "expected": "a > b : 0\na < b : 1\na == b : 0\na != b : 1\na && b : 0\na || b : 1\n!a : 1\na & b : 0\na | b : 7\na ^ b : 7\na << 1 : 0\na >> 1 : 0",
+          "hidden": false
+        },
+        {
+          "label": "Equal Values",
+          "input": "12 12\n",
+          "expected": "a > b : 0\na < b : 0\na == b : 1\na != b : 0\na && b : 1\na || b : 1\n!a : 0\na & b : 12\na | b : 12\na ^ b : 0\na << 1 : 24\na >> 1 : 6",
+          "hidden": true
+        },
+        {
+          "label": "Both Zero",
+          "input": "0 0\n",
+          "expected": "a > b : 0\na < b : 0\na == b : 1\na != b : 0\na && b : 0\na || b : 0\n!a : 1\na & b : 0\na | b : 0\na ^ b : 0\na << 1 : 0\na >> 1 : 0",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "2a-quadratic-roots",
+      "title": "2A: Roots of Quadratic Equation",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "2A",
+        "Conditionals",
+        "Math"
+      ],
+      "statement": "Given coefficients a, b, and c of a quadratic equation ax^2 + bx + c = 0 (with a != 0), compute and display the nature and values of its roots.\n\n- Discriminant D = b*b - 4*a*c\n- If D > 0: Real and Distinct roots (print larger root first, or r1 = (-b + sqrt(D))/(2a), r2 = (-b - sqrt(D))/(2a))\n- If D == 0: Real and Equal roots\n- If D < 0: Complex roots (real +/- imag i)",
+      "inputFormat": "Three space-separated numbers: a b c.",
+      "outputFormat": "For D > 0:\nReal and Distinct\nRoot1 = <r1>\nRoot2 = <r2>\n\nFor D == 0:\nReal and Equal\nRoot = <r>\n\nFor D < 0:\nComplex Roots\nRoot1 = <real> + <imag>i\nRoot2 = <real> - <imag>i\n\nAll rounded to 2 decimal places (avoid -0.00).",
+      "constraints": "a != 0, -1000 <= a, b, c <= 1000",
+      "hint": "Use r1 = (-b + sqrt(D)) / (2*a) and r2 = (-b - sqrt(D)) / (2*a). Normalize values with fabs(x) < 1e-9 to 0.0 to avoid printing -0.00.",
+      "starterCode": "#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double a, b, c;\n    if (scanf(\"%lf %lf %lf\", &a, &b, &c) != 3) return 0;\n\n    // Compute discriminant D and classify roots\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1 (Distinct)",
+          "input": "1 -5 6\n",
+          "expected": "Real and Distinct\nRoot1 = 3.00\nRoot2 = 2.00",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2 (Equal)",
+          "input": "1 -2 1\n",
+          "expected": "Real and Equal\nRoot = 1.00",
+          "hidden": false
+        },
+        {
+          "label": "Complex Roots",
+          "input": "1 2 5\n",
+          "expected": "Complex Roots\nRoot1 = -1.00 + 2.00i\nRoot2 = -1.00 - 2.00i",
+          "hidden": true
+        },
+        {
+          "label": "Pure Imaginary",
+          "input": "1 0 4\n",
+          "expected": "Complex Roots\nRoot1 = 0.00 + 2.00i\nRoot2 = 0.00 - 2.00i",
+          "hidden": true
+        },
+        {
+          "label": "Fractional Roots",
+          "input": "2 -7 3\n",
+          "expected": "Real and Distinct\nRoot1 = 3.00\nRoot2 = 0.50",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "2b-triangle-types",
+      "title": "2B: Triangle Types",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "2B",
+        "Conditionals"
+      ],
+      "statement": "Given three side lengths a, b, and c, first check if they form a valid triangle using the triangle inequality (a + b > c, b + c > a, c + a > b, and all sides > 0).\n\nIf valid, classify the triangle as:\n- Equilateral (all three sides equal)\n- Isosceles (exactly two sides equal)\n- Scalene (all three sides different)\n\nOtherwise print: Invalid Triangle",
+      "inputFormat": "Three space-separated integers: a b c.",
+      "outputFormat": "Print one of: Equilateral, Isosceles, Scalene, or Invalid Triangle.",
+      "constraints": "-1000 <= a, b, c <= 10000",
+      "hint": "Always check triangle validity BEFORE checking Equilateral/Isosceles/Scalene (e.g., 1 1 3 is Invalid, not Isosceles!).",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 0;\n\n    // Check validity and classify triangle\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5 5 5\n",
+          "expected": "Equilateral",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "3 4 5\n",
+          "expected": "Scalene",
+          "hidden": false
+        },
+        {
+          "label": "Isosceles",
+          "input": "6 6 9\n",
+          "expected": "Isosceles",
+          "hidden": true
+        },
+        {
+          "label": "Invalid Inequality",
+          "input": "1 1 3\n",
+          "expected": "Invalid Triangle",
+          "hidden": true
+        },
+        {
+          "label": "Zero Side",
+          "input": "0 4 4\n",
+          "expected": "Invalid Triangle",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "3a-sum-of-digits",
+      "title": "3A: Sum of Individual Digits",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "3A",
+        "Loops"
+      ],
+      "statement": "Given an integer N, find and print the sum of its individual digits. If N is negative, use its absolute value.",
+      "inputFormat": "A single integer N.",
+      "outputFormat": "Print a single integer — the sum of digits of |N|.",
+      "constraints": "-10^15 <= N <= 10^15",
+      "hint": "Use long long and repeatedly add (n % 10) while dividing n by 10.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n\n    // Compute sum of digits\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "12345\n",
+          "expected": "15",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "908\n",
+          "expected": "17",
+          "hidden": false
+        },
+        {
+          "label": "Zero",
+          "input": "0\n",
+          "expected": "0",
+          "hidden": true
+        },
+        {
+          "label": "Negative",
+          "input": "-4567\n",
+          "expected": "22",
+          "hidden": true
+        },
+        {
+          "label": "Large Number",
+          "input": "999999999999\n",
+          "expected": "108",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "3b-armstrong-number",
+      "title": "3B: Armstrong Number Check",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "3B",
+        "Loops",
+        "Math"
+      ],
+      "statement": "Check whether a given non-negative integer N is an Armstrong (narcissistic) number.\n\nA d-digit number is an Armstrong number if the sum of its digits each raised to the power d equals the number itself (e.g., 153 = 1^3 + 5^3 + 3^3, 9474 = 9^4 + 4^4 + 7^4 + 4^4).",
+      "inputFormat": "A single integer N.",
+      "outputFormat": "Print Armstrong if N is an Armstrong number, else print Not Armstrong.",
+      "constraints": "-10^9 <= N <= 10^9",
+      "hint": "Count digits d first (treat 0 as 1 digit). Write an integer power loop instead of pow() to avoid floating-point rounding bugs like pow(5, 3) == 124.9999!",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n\n    // Print Armstrong or Not Armstrong\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "153\n",
+          "expected": "Armstrong",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "123\n",
+          "expected": "Not Armstrong",
+          "hidden": false
+        },
+        {
+          "label": "4-Digit Armstrong",
+          "input": "9474\n",
+          "expected": "Armstrong",
+          "hidden": true
+        },
+        {
+          "label": "Zero",
+          "input": "0\n",
+          "expected": "Armstrong",
+          "hidden": true
+        },
+        {
+          "label": "Negative",
+          "input": "-153\n",
+          "expected": "Not Armstrong",
+          "hidden": true
+        },
+        {
+          "label": "Single Digit",
+          "input": "7\n",
+          "expected": "Armstrong",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "4a-primes-in-range",
+      "title": "4A: Prime Numbers Between x & y",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "4A",
+        "Loops",
+        "Math"
+      ],
+      "statement": "Given two integers x and y, print all prime numbers in the inclusive range [x, y] separated by single spaces.\n\nIf there are no prime numbers in the range, print: None",
+      "inputFormat": "Two space-separated integers: x y.",
+      "outputFormat": "Space-separated prime numbers between x and y (inclusive), or None if there are none.",
+      "constraints": "-1000 <= x <= y <= 10^5",
+      "hint": "Numbers <= 1 are not prime. For each candidate k from max(2, x) to y, check divisors up to i * i <= k.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) return 0;\n\n    // Print primes in [x, y] or None\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "1 15\n",
+          "expected": "2 3 5 7 11 13",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "24 28\n",
+          "expected": "None",
+          "hidden": false
+        },
+        {
+          "label": "Negative to Small",
+          "input": "-5 5\n",
+          "expected": "2 3 5",
+          "hidden": true
+        },
+        {
+          "label": "Single Prime",
+          "input": "17 17\n",
+          "expected": "17",
+          "hidden": true
+        },
+        {
+          "label": "Larger Range",
+          "input": "50 100\n",
+          "expected": "53 59 61 67 71 73 79 83 89 97",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "6a-swap-numbers",
+      "title": "6A: Swap Two Numbers (Value & Reference)",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "6A",
+        "Functions",
+        "Pointers"
+      ],
+      "statement": "Read two integers a and b. Write two functions:\n1. swapByValue(int x, int y) — swaps local copies (original a, b stay unchanged)\n2. swapByReference(int *x, int *y) — swaps using pointers (original a, b actually swap)\n\nPrint the values before swap, after call-by-value, and after call-by-reference.",
+      "inputFormat": "Two space-separated integers: a b.",
+      "outputFormat": "Three lines:\nBefore: a=<a> b=<b>\nAfter call by value: a=<a> b=<b>\nAfter call by reference: a=<b> b=<a>",
+      "constraints": "-10^9 <= a, b <= 10^9",
+      "hint": "Viva tip: Call by value passes copies of the arguments; call by reference passes memory addresses (&a, &b) so dereferencing (*x, *y) modifies the caller variables.",
+      "starterCode": "#include <stdio.h>\n\nvoid swapByValue(int x, int y) {\n    int t = x; x = y; y = t;\n}\n\nvoid swapByReference(int *x, int *y) {\n    // Swap using pointers\n}\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 0;\n\n    printf(\"Before: a=%d b=%d\\n\", a, b);\n    swapByValue(a, b);\n    printf(\"After call by value: a=%d b=%d\\n\", a, b);\n    swapByReference(&a, &b);\n    printf(\"After call by reference: a=%d b=%d\\n\", a, b);\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "10 20\n",
+          "expected": "Before: a=10 b=20\nAfter call by value: a=10 b=20\nAfter call by reference: a=20 b=10",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "-5 15\n",
+          "expected": "Before: a=-5 b=15\nAfter call by value: a=-5 b=15\nAfter call by reference: a=15 b=-5",
+          "hidden": false
+        },
+        {
+          "label": "Equal Values",
+          "input": "7 7\n",
+          "expected": "Before: a=7 b=7\nAfter call by value: a=7 b=7\nAfter call by reference: a=7 b=7",
+          "hidden": true
+        },
+        {
+          "label": "Zeros",
+          "input": "0 999999\n",
+          "expected": "Before: a=0 b=999999\nAfter call by value: a=0 b=999999\nAfter call by reference: a=999999 b=0",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "6b-factorial-rec-iter",
+      "title": "6B: Factorial (Recursion & Non-Recursion)",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "6B",
+        "Functions",
+        "Recursion"
+      ],
+      "statement": "Read a non-negative integer N and compute N! using BOTH:\n1. A recursive function\n2. An iterative (non-recursive) function",
+      "inputFormat": "A single integer N.",
+      "outputFormat": "If N < 0, print: Invalid\nOtherwise print two lines:\nRecursive: <N!>\nIterative: <N!>",
+      "constraints": "-10 <= N <= 20",
+      "hint": "Use unsigned long long (or long long) since 20! = 2432902008176640000 overflows 32-bit int! Base case: fact(0) = 1.",
+      "starterCode": "#include <stdio.h>\n\nunsigned long long factRec(int n) {\n    // Recursive implementation\n    return 1;\n}\n\nunsigned long long factIter(int n) {\n    // Iterative implementation\n    return 1;\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    if (n < 0) {\n        printf(\"Invalid\\n\");\n        return 0;\n    }\n    printf(\"Recursive: %llu\\n\", factRec(n));\n    printf(\"Iterative: %llu\\n\", factIter(n));\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n",
+          "expected": "Recursive: 120\nIterative: 120",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "0\n",
+          "expected": "Recursive: 1\nIterative: 1",
+          "hidden": false
+        },
+        {
+          "label": "Negative",
+          "input": "-3\n",
+          "expected": "Invalid",
+          "hidden": true
+        },
+        {
+          "label": "Max 20!",
+          "input": "20\n",
+          "expected": "Recursive: 2432902008176640000\nIterative: 2432902008176640000",
+          "hidden": true
+        },
+        {
+          "label": "One",
+          "input": "1\n",
+          "expected": "Recursive: 1\nIterative: 1",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "6c-fibonacci-rec-iter",
+      "title": "6C: Fibonacci Series (Recursion & Non-Recursion)",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "6C",
+        "Functions",
+        "Recursion"
+      ],
+      "statement": "Given an integer N, print the first N terms of the Fibonacci series (starting from 0, 1, 1, 2, 3, ...) using BOTH a recursive function and an iterative (non-recursive) function.",
+      "inputFormat": "A single integer N.",
+      "outputFormat": "If N <= 0, print: Invalid\nOtherwise print two lines:\nRecursive: <N terms space-separated>\nIterative: <N terms space-separated>",
+      "constraints": "-5 <= N <= 30",
+      "hint": "Keep N <= 30 for naive recursion so it finishes well within the time limit! Mention time complexity O(2^n) vs O(n) in viva.",
+      "starterCode": "#include <stdio.h>\n\nlong long fibRec(int n) {\n    if (n <= 1) return n;\n    return fibRec(n - 1) + fibRec(n - 2);\n}\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Print Recursive and Iterative series\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "7\n",
+          "expected": "Recursive: 0 1 1 2 3 5 8\nIterative: 0 1 1 2 3 5 8",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "1\n",
+          "expected": "Recursive: 0\nIterative: 0",
+          "hidden": false
+        },
+        {
+          "label": "Zero",
+          "input": "0\n",
+          "expected": "Invalid",
+          "hidden": true
+        },
+        {
+          "label": "Two Terms",
+          "input": "2\n",
+          "expected": "Recursive: 0 1\nIterative: 0 1",
+          "hidden": true
+        },
+        {
+          "label": "15 Terms",
+          "input": "15\n",
+          "expected": "Recursive: 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377\nIterative: 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "7a-array-min-max-avg",
+      "title": "7A: Min, Max & Average in an Array",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "7A",
+        "Arrays"
+      ],
+      "statement": "Read an integer N followed by N integers. Find and print the minimum element, maximum element, and the average (rounded to 2 decimal places).",
+      "inputFormat": "First line: integer N.\nSecond line: N space-separated integers.",
+      "outputFormat": "Three lines:\nMin = <min>\nMax = <max>\nAvg = <avg>",
+      "constraints": "1 <= N <= 10^5\n-10^6 <= a[i] <= 10^6",
+      "hint": "Initialize min and max to a[0] (NOT 0!) so negative arrays work properly. Cast sum to double before dividing by N.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n\n    // Read array, compute Min, Max, Avg\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n10 20 30 40 50\n",
+          "expected": "Min = 10\nMax = 50\nAvg = 30.00",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "4\n-10 -3 -25 -7\n",
+          "expected": "Min = -25\nMax = -3\nAvg = -11.25",
+          "hidden": false
+        },
+        {
+          "label": "Single Element",
+          "input": "1\n42\n",
+          "expected": "Min = 42\nMax = 42\nAvg = 42.00",
+          "hidden": true
+        },
+        {
+          "label": "Mixed Values",
+          "input": "6\n5 1 9 2 8 3\n",
+          "expected": "Min = 1\nMax = 9\nAvg = 4.67",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "7b-matrix-addition",
+      "title": "7B: Matrix Addition",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "7B",
+        "Matrices",
+        "Arrays"
+      ],
+      "statement": "Read dimensions r and c, then read two r x c integer matrices A and B, and print their sum matrix C = A + B.",
+      "inputFormat": "First line: two integers r c.\nNext r lines: c integers each for matrix A.\nNext r lines: c integers each for matrix B.",
+      "outputFormat": "Print r lines, each containing c space-separated integers of A + B.",
+      "constraints": "1 <= r, c <= 100\n-10^5 <= A[i][j], B[i][j] <= 10^5",
+      "hint": "Matrix addition requires both matrices to have the exact same dimensions (r x c).",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int r, c;\n    if (scanf(\"%d %d\", &r, &c) != 2) return 0;\n\n    // Read A and B, print A + B\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1 (2x2)",
+          "input": "2 2\n1 2\n3 4\n5 6\n7 8\n",
+          "expected": "6 8\n10 12",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2 (2x3)",
+          "input": "2 3\n1 -2 3\n4 5 -6\n-1 2 -3\n0 -5 6\n",
+          "expected": "0 0 0\n4 0 0",
+          "hidden": false
+        },
+        {
+          "label": "1x1 Matrix",
+          "input": "1 1\n10\n-3\n",
+          "expected": "7",
+          "hidden": true
+        },
+        {
+          "label": "3x3 Matrix",
+          "input": "3 3\n1 0 0\n0 1 0\n0 0 1\n2 3 4\n5 6 7\n8 9 10\n",
+          "expected": "3 3 4\n5 7 7\n8 9 11",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "7c-matrix-multiplication",
+      "title": "7C: Matrix Multiplication",
+      "difficulty": "Medium",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "7C",
+        "Matrices",
+        "Arrays"
+      ],
+      "statement": "Read dimensions (r1, c1) for matrix A and (r2, c2) for matrix B. If multiplication is not possible (c1 != r2), print \"Not Possible\". Otherwise read matrices A and B and print C = A x B.",
+      "inputFormat": "First line: r1 c1\nSecond line: r2 c2\nIf c1 == r2:\n  Next r1 lines: c1 integers each (Matrix A)\n  Next r2 lines: c2 integers each (Matrix B)",
+      "outputFormat": "If c1 != r2, print: Not Possible\nElse print r1 lines, each with c2 space-separated integers of A x B.",
+      "constraints": "1 <= r1, c1, r2, c2 <= 50\n-1000 <= values <= 1000",
+      "hint": "Always initialize C[i][j] = 0 before the inner k-loop: C[i][j] += A[i][k] * B[k][j]. Use long long to prevent overflow.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int r1, c1, r2, c2;\n    if (scanf(\"%d %d\", &r1, &c1) != 2) return 0;\n    if (scanf(\"%d %d\", &r2, &c2) != 2) return 0;\n\n    if (c1 != r2) {\n        printf(\"Not Possible\\n\");\n        return 0;\n    }\n\n    // Read A, B and multiply\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1 (2x3 * 3x2)",
+          "input": "2 3\n3 2\n1 2 3\n4 5 6\n7 8\n9 10\n11 12\n",
+          "expected": "58 64\n139 154",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2 (Invalid)",
+          "input": "2 3\n2 2\n",
+          "expected": "Not Possible",
+          "hidden": false
+        },
+        {
+          "label": "Identity Matrix",
+          "input": "2 2\n2 2\n5 7\n-2 4\n1 0\n0 1\n",
+          "expected": "5 7\n-2 4",
+          "hidden": true
+        },
+        {
+          "label": "1x3 * 3x1",
+          "input": "1 3\n3 1\n2 3 4\n5\n6\n7\n",
+          "expected": "56",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "8a-linear-search",
+      "title": "8A: Linear Search",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "8A",
+        "Searching",
+        "Arrays"
+      ],
+      "statement": "Given an array of N integers and a target key K, search for K using Linear Search and print the 0-based index of its first occurrence. If not found, print \"Not Found\".",
+      "inputFormat": "First line: integer N.\nSecond line: N space-separated integers.\nThird line: integer K.",
+      "outputFormat": "Print: Found at index <idx>\nOr: Not Found",
+      "constraints": "1 <= N <= 10^5\n-10^9 <= a[i], K <= 10^9",
+      "hint": "Linear search works on both sorted and unsorted arrays in O(N) time.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Read array and key, perform linear search\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n12 7 25 3 9\n25\n",
+          "expected": "Found at index 2",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "4\n1 2 3 4\n9\n",
+          "expected": "Not Found",
+          "hidden": false
+        },
+        {
+          "label": "First Occurrence",
+          "input": "6\n5 2 5 8 5 1\n5\n",
+          "expected": "Found at index 0",
+          "hidden": true
+        },
+        {
+          "label": "Last Element",
+          "input": "5\n10 20 30 40 50\n50\n",
+          "expected": "Found at index 4",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "8b-binary-search",
+      "title": "8B: Binary Search",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "8B",
+        "Searching",
+        "Arrays"
+      ],
+      "statement": "Given a SORTED (ascending) array of N distinct integers and a target key K, find K using Binary Search and print its 0-based index, or \"Not Found\" if absent.",
+      "inputFormat": "First line: integer N.\nSecond line: N sorted space-separated integers.\nThird line: integer K.",
+      "outputFormat": "Print: Found at index <idx>\nOr: Not Found",
+      "constraints": "1 <= N <= 10^5\n-10^9 <= a[i], K <= 10^9",
+      "hint": "Compute mid = low + (high - low) / 2 to avoid overflow. Time complexity is O(log N); precondition: array must be sorted!",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Read sorted array and key, perform binary search\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "6\n2 5 8 12 16 23\n12\n",
+          "expected": "Found at index 3",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "5\n1 3 5 7 9\n4\n",
+          "expected": "Not Found",
+          "hidden": false
+        },
+        {
+          "label": "First Element",
+          "input": "5\n-10 -2 0 4 9\n-10\n",
+          "expected": "Found at index 0",
+          "hidden": true
+        },
+        {
+          "label": "Last Element",
+          "input": "5\n-10 -2 0 4 9\n9\n",
+          "expected": "Found at index 4",
+          "hidden": true
+        },
+        {
+          "label": "Single Element Found",
+          "input": "1\n7\n7\n",
+          "expected": "Found at index 0",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "9a-bubble-sort",
+      "title": "9A: Bubble Sort",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "9A",
+        "Sorting",
+        "Arrays"
+      ],
+      "statement": "Read an array of N integers and sort it in ascending order using Bubble Sort. Print the sorted array.",
+      "inputFormat": "First line: integer N.\nSecond line: N space-separated integers.",
+      "outputFormat": "Single line with the N sorted integers separated by spaces.",
+      "constraints": "1 <= N <= 5000\n-10^6 <= a[i] <= 10^6",
+      "hint": "Outer loop runs i from 0 to N-2; inner loop swaps adjacent a[j] and a[j+1] if a[j] > a[j+1]. Add a swapped flag for O(N) best case!",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Sort using Bubble Sort\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n64 34 25 12 22\n",
+          "expected": "12 22 25 34 64",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "4\n5 -1 5 0\n",
+          "expected": "-1 0 5 5",
+          "hidden": false
+        },
+        {
+          "label": "Already Sorted",
+          "input": "5\n1 2 3 4 5\n",
+          "expected": "1 2 3 4 5",
+          "hidden": true
+        },
+        {
+          "label": "Reverse Sorted",
+          "input": "6\n9 7 5 3 1 -2\n",
+          "expected": "-2 1 3 5 7 9",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "9b-selection-sort",
+      "title": "9B: Selection Sort",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "9B",
+        "Sorting",
+        "Arrays"
+      ],
+      "statement": "Read an array of N integers and sort it in ascending order using Selection Sort. Print the sorted array.",
+      "inputFormat": "First line: integer N.\nSecond line: N space-separated integers.",
+      "outputFormat": "Single line with the N sorted integers separated by spaces.",
+      "constraints": "1 <= N <= 5000\n-10^6 <= a[i] <= 10^6",
+      "hint": "In each pass i, find minIdx in [i, N-1] and swap a[i] with a[minIdx]. Selection sort makes at most N-1 swaps.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Sort using Selection Sort\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n29 10 14 37 13\n",
+          "expected": "10 13 14 29 37",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "5\n-3 0 8 -3 2\n",
+          "expected": "-3 -3 0 2 8",
+          "hidden": false
+        },
+        {
+          "label": "Single Element",
+          "input": "1\n99\n",
+          "expected": "99",
+          "hidden": true
+        },
+        {
+          "label": "Descending",
+          "input": "5\n50 40 30 20 10\n",
+          "expected": "10 20 30 40 50",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "9c-insertion-sort",
+      "title": "9C: Insertion Sort",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "9C",
+        "Sorting",
+        "Arrays"
+      ],
+      "statement": "Read an array of N integers and sort it in ascending order using Insertion Sort. Print the sorted array.",
+      "inputFormat": "First line: integer N.\nSecond line: N space-separated integers.",
+      "outputFormat": "Single line with the N sorted integers separated by spaces.",
+      "constraints": "1 <= N <= 5000\n-10^6 <= a[i] <= 10^6",
+      "hint": "Pick key = a[i], shift elements greater than key right by one slot, then insert key at a[j + 1].",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Sort using Insertion Sort\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n12 11 13 5 6\n",
+          "expected": "5 6 11 12 13",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "4\n9 2 9 1\n",
+          "expected": "1 2 9 9",
+          "hidden": false
+        },
+        {
+          "label": "Already Sorted",
+          "input": "4\n-5 -2 0 10\n",
+          "expected": "-5 -2 0 10",
+          "hidden": true
+        },
+        {
+          "label": "All Equal",
+          "input": "5\n4 4 4 4 4\n",
+          "expected": "4 4 4 4 4",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "10a1-insert-substring",
+      "title": "10A1: Insert Sub-string into a String",
+      "difficulty": "Medium",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "10A1",
+        "Strings"
+      ],
+      "statement": "Read a main string S, a substring SUB, and a 0-based position POS. Insert SUB into S at index POS and print the resulting string.\n\nIf POS < 0, clamp to 0. If POS > strlen(S), append at the end.",
+      "inputFormat": "Line 1: Main string S (may contain spaces).\nLine 2: Substring SUB (may contain spaces).\nLine 3: Integer POS (0-based index).",
+      "outputFormat": "Print the resulting string after insertion.",
+      "constraints": "Length of S and SUB <= 200",
+      "hint": "Use fgets() and strip trailing \\r / \\n. Copy S[0..pos-1], then SUB, then S[pos..lenS-1], and null-terminate!",
+      "starterCode": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[500], sub[250];\n    int pos;\n    if (!fgets(s, sizeof(s), stdin)) return 0;\n    if (!fgets(sub, sizeof(sub), stdin)) return 0;\n    if (scanf(\"%d\", &pos) != 1) return 0;\n\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n    sub[strcspn(sub, \"\\r\\n\")] = '\\0';\n\n    // Insert sub into s at pos and print\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "Hello World\nBeautiful \n6\n",
+          "expected": "Hello Beautiful World",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2 (Start)",
+          "input": "Programming\nC \n0\n",
+          "expected": "C Programming",
+          "hidden": false
+        },
+        {
+          "label": "At End",
+          "input": "Lab\n Exam\n3\n",
+          "expected": "Lab Exam",
+          "hidden": true
+        },
+        {
+          "label": "Past End Clamp",
+          "input": "Hi\n!\n50\n",
+          "expected": "Hi!",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "10a2-delete-n-chars",
+      "title": "10A2: Delete n Characters from a String",
+      "difficulty": "Medium",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "10A2",
+        "Strings"
+      ],
+      "statement": "Read a string S, a 0-based starting position POS, and count N. Delete N characters from S starting at index POS and print the resulting string.\n\nIf POS >= strlen(S), print S unchanged. If POS + N > strlen(S), delete up to the end of S.",
+      "inputFormat": "Line 1: String S (may contain spaces).\nLine 2: Two space-separated integers: POS N.",
+      "outputFormat": "Print the string after deleting N characters starting at POS.",
+      "constraints": "Length of S <= 300, 0 <= POS, N <= 300",
+      "hint": "Shift S[pos + n .. len] left into S[pos ..]. Always remember to copy the null terminator \\0!",
+      "starterCode": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[500];\n    int pos, n;\n    if (!fgets(s, sizeof(s), stdin)) return 0;\n    if (scanf(\"%d %d\", &pos, &n) != 2) return 0;\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n\n    // Delete n characters from pos and print\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "Hello World\n5 6\n",
+          "expected": "Hello",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "Programming\n3 4\n",
+          "expected": "Proming",
+          "hidden": false
+        },
+        {
+          "label": "Delete Past End",
+          "input": "Testing\n4 50\n",
+          "expected": "Test",
+          "hidden": true
+        },
+        {
+          "label": "Delete From Start",
+          "input": "abcde\n0 2\n",
+          "expected": "cde",
+          "hidden": true
+        },
+        {
+          "label": "Zero Delete",
+          "input": "KeepMe\n2 0\n",
+          "expected": "KeepMe",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "10b-string-palindrome",
+      "title": "10B: Check String Palindrome",
+      "difficulty": "Easy",
+      "points": 50,
+      "timeLimitMs": 2000,
+      "tags": [
+        "10B",
+        "Strings"
+      ],
+      "statement": "Read a string and check whether it is a palindrome (reads the same forward and backward). Comparison should be case-insensitive (e.g., \"Madam\" is a Palindrome).",
+      "inputFormat": "A single line containing a string S.",
+      "outputFormat": "Print Palindrome or Not Palindrome.",
+      "constraints": "1 <= strlen(S) <= 500",
+      "hint": "Use two pointers i = 0, j = len - 1 and compare tolower((unsigned char)s[i]) == tolower((unsigned char)s[j]).",
+      "starterCode": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[600];\n    if (!fgets(s, sizeof(s), stdin)) return 0;\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n\n    // Print Palindrome or Not Palindrome\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "Madam\n",
+          "expected": "Palindrome",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "Hello\n",
+          "expected": "Not Palindrome",
+          "hidden": false
+        },
+        {
+          "label": "Single Char",
+          "input": "a\n",
+          "expected": "Palindrome",
+          "hidden": true
+        },
+        {
+          "label": "Even Length",
+          "input": "abba\n",
+          "expected": "Palindrome",
+          "hidden": true
+        },
+        {
+          "label": "Numbers",
+          "input": "12321\n",
+          "expected": "Palindrome",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "11a-sort-n-strings",
+      "title": "11A: Sort n Strings Alphabetically",
+      "difficulty": "Medium",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "11A",
+        "Strings",
+        "Sorting"
+      ],
+      "statement": "Read an integer N followed by N strings (one per line, no spaces). Sort them in ascending lexicographical (ASCII) order using strcmp() and strcpy(), then print one per line.",
+      "inputFormat": "First line: integer N.\nNext N lines: one word per line.",
+      "outputFormat": "Print the N sorted strings, one per line.",
+      "constraints": "1 <= N <= 100, length of each string <= 100",
+      "hint": "Compare with strcmp(a[i], a[j]) > 0 and swap using a temporary char temp[105] with strcpy().",
+      "starterCode": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    char arr[105][105];\n    for (int i = 0; i < n; i++) scanf(\"%100s\", arr[i]);\n\n    // Sort using strcmp and strcpy\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "4\nbanana\napple\ncherry\ndate\n",
+          "expected": "apple\nbanana\ncherry\ndate",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "3\nzebra\nalpha\nmid\n",
+          "expected": "alpha\nmid\nzebra",
+          "hidden": false
+        },
+        {
+          "label": "Duplicates",
+          "input": "4\ncat\ndog\ncat\nbird\n",
+          "expected": "bird\ncat\ncat\ndog",
+          "hidden": true
+        },
+        {
+          "label": "Single String",
+          "input": "1\nsolo\n",
+          "expected": "solo",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "11b-count-lines-words-chars",
+      "title": "11B: Count Lines, Words & Characters",
+      "difficulty": "Medium",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "11B",
+        "Strings",
+        "IO"
+      ],
+      "statement": "Read text from stdin until EOF and count:\n- Lines (number of '\\n' characters, plus 1 if non-empty text does not end with '\\n')\n- Words (maximal sequences of non-whitespace characters)\n- Characters (total bytes read, excluding '\\r')",
+      "inputFormat": "Multi-line text ending at EOF.",
+      "outputFormat": "Three lines:\nLines = <L>\nWords = <W>\nChars = <C>",
+      "constraints": "Input size <= 10^4 characters",
+      "hint": "Read character-by-character with int ch = getchar(); while (ch != EOF). Track an inWord flag using isspace(ch).",
+      "starterCode": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    int ch;\n    int lines = 0, words = 0, chars = 0, inWord = 0;\n\n    while ((ch = getchar()) != EOF) {\n        if (ch == '\\r') continue;\n        // Update chars, lines, words\n    }\n\n    printf(\"Lines = %d\\nWords = %d\\nChars = %d\\n\", lines, words, chars);\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "Hello world\nC lab exam\n",
+          "expected": "Lines = 2\nWords = 5\nChars = 23",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "One   two\tthree\n",
+          "expected": "Lines = 1\nWords = 3\nChars = 16",
+          "hidden": false
+        },
+        {
+          "label": "No Trailing Newline",
+          "input": "Just one line",
+          "expected": "Lines = 1\nWords = 3\nChars = 13",
+          "hidden": true
+        },
+        {
+          "label": "Empty Input",
+          "input": "",
+          "expected": "Lines = 0\nWords = 0\nChars = 0",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "12a-function-pointer",
+      "title": "12A: Implement Function Pointer (Calculator)",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "12A",
+        "Pointers",
+        "Functions"
+      ],
+      "statement": "Implement a calculator using a function pointer `int (*op)(int, int)` pointing to `add`, `sub`, `mul`, or `divi` based on an operator (+, -, *, /).",
+      "inputFormat": "Two integers a, b and an operator character op: `a op b` (e.g. `12 + 8`).",
+      "outputFormat": "If op == / and b == 0, print: Division by zero\nIf operator is unknown, print: Invalid operator\nOtherwise print: Result = <val>",
+      "constraints": "-10^4 <= a, b <= 10^4",
+      "hint": "Declare: int (*fn)(int, int) = NULL; assign fn = add; and invoke it as fn(a, b).",
+      "starterCode": "#include <stdio.h>\n\nint add(int a, int b) { return a + b; }\nint sub(int a, int b) { return a - b; }\nint mul(int a, int b) { return a * b; }\nint divi(int a, int b) { return a / b; }\n\nint main(void) {\n    int a, b;\n    char op;\n    if (scanf(\"%d %c %d\", &a, &op, &b) != 3) return 0;\n\n    int (*fn)(int, int) = NULL;\n    // Assign fn based on op and call fn(a, b)\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "12 + 8\n",
+          "expected": "Result = 20",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "9 * 7\n",
+          "expected": "Result = 63",
+          "hidden": false
+        },
+        {
+          "label": "Division",
+          "input": "20 / 4\n",
+          "expected": "Result = 5",
+          "hidden": true
+        },
+        {
+          "label": "Divide by Zero",
+          "input": "10 / 0\n",
+          "expected": "Division by zero",
+          "hidden": true
+        },
+        {
+          "label": "Subtraction",
+          "input": "5 - 12\n",
+          "expected": "Result = -7",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "12c-reverse-array-pointer",
+      "title": "12C: Reverse Array Using Pointer",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "12C",
+        "Pointers",
+        "Arrays"
+      ],
+      "statement": "Read an array of N integers and reverse it in-place using two pointers (`int *left` and `int *right`), then print the reversed array.",
+      "inputFormat": "First line: integer N.\nSecond line: N space-separated integers.",
+      "outputFormat": "Single line with the reversed array elements separated by spaces.",
+      "constraints": "1 <= N <= 10^5\n-10^9 <= a[i] <= 10^9",
+      "hint": "Set left = arr and right = arr + n - 1. While (left < right), swap *left and *right, then left++, right--.",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Read array, reverse using pointers, print\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5\n1 2 3 4 5\n",
+          "expected": "5 4 3 2 1",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "4\n10 20 30 40\n",
+          "expected": "40 30 20 10",
+          "hidden": false
+        },
+        {
+          "label": "Single Element",
+          "input": "1\n99\n",
+          "expected": "99",
+          "hidden": true
+        },
+        {
+          "label": "Negatives",
+          "input": "6\n-3 5 0 -1 8 2\n",
+          "expected": "2 8 -1 0 5 -3",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "13a-structure-students",
+      "title": "13A: Structure (Student Records & Topper)",
+      "difficulty": "Easy",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "13A",
+        "Structures"
+      ],
+      "statement": "Define a `struct Student` with fields: `roll` (int), `name` (char[50]), `m1, m2, m3` (float), `total` (float), and `avg` (float).\n\nRead N student records, print each student's total and average, and finally print the topper (first student in case of a tie).",
+      "inputFormat": "First line: integer N.\nNext N lines: roll name m1 m2 m3 (name has no spaces).",
+      "outputFormat": "For each student:\n<roll> <name> Total=<total> Avg=<avg>\nLast line:\nTopper: <name> (<total>)\nAll floats rounded to 2 decimal places.",
+      "constraints": "1 <= N <= 100",
+      "hint": "Use struct Student s[100]; track topIdx while reading/computing totals.",
+      "starterCode": "#include <stdio.h>\n\nstruct Student {\n    int roll;\n    char name[50];\n    float m1, m2, m3;\n    float total, avg;\n};\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 0;\n\n    // Read records, print totals/avgs and topper\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "3\n101 Arun 80 85 90\n102 Priya 92 88 95\n103 Kiran 70 75 80\n",
+          "expected": "101 Arun Total=255.00 Avg=85.00\n102 Priya Total=275.00 Avg=91.67\n103 Kiran Total=225.00 Avg=75.00\nTopper: Priya (275.00)",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "2\n1 A 50 50 50\n2 B 50 50 50\n",
+          "expected": "1 A Total=150.00 Avg=50.00\n2 B Total=150.00 Avg=50.00\nTopper: A (150.00)",
+          "hidden": false
+        },
+        {
+          "label": "Single Student",
+          "input": "1\n7 Maya 98.5 91 95.5\n",
+          "expected": "7 Maya Total=285.00 Avg=95.00\nTopper: Maya (285.00)",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "14a-merge-two-files",
+      "title": "14A: Merge Two Files",
+      "difficulty": "Medium",
+      "points": 100,
+      "timeLimitMs": 2000,
+      "tags": [
+        "14A",
+        "Files",
+        "IO"
+      ],
+      "statement": "Simulate merging two files (`file1.txt` and `file2.txt`) into `merged.txt` using real C File I/O (`fopen`, `fgetc`, `fputc`, `fclose`).\n\nRead line 1 as the content of `file1.txt` and line 2 as the content of `file2.txt`. Write them to `file1.txt` and `file2.txt`, merge both into `merged.txt` (with a newline between them), then read `merged.txt` back and print its contents.",
+      "inputFormat": "Line 1: Content of file1.txt.\nLine 2: Content of file2.txt.",
+      "outputFormat": "Contents of merged.txt (line 1 followed by line 2).",
+      "constraints": "Each line <= 500 characters",
+      "hint": "Always check if (fp == NULL) after fopen() and call fclose(fp) before reopening for reading! Remember fgetc() returns int, not char.",
+      "starterCode": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char b1[512], b2[512];\n    if (!fgets(b1, sizeof(b1), stdin)) b1[0] = '\\0';\n    if (!fgets(b2, sizeof(b2), stdin)) b2[0] = '\\0';\n    b1[strcspn(b1, \"\\r\\n\")] = '\\0';\n    b2[strcspn(b2, \"\\r\\n\")] = '\\0';\n\n    // Write b1 -> file1.txt, b2 -> file2.txt\n    // Merge file1.txt and file2.txt into merged.txt using fgetc/fputc\n    // Read merged.txt and print to stdout\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "First file content\nSecond file content\n",
+          "expected": "First file content\nSecond file content",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "C Programming\nLab External\n",
+          "expected": "C Programming\nLab External",
+          "hidden": false
+        },
+        {
+          "label": "Numbers & Symbols",
+          "input": "123 456 !@#\n789 0\n",
+          "expected": "123 456 !@#\n789 0",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "14b-copy-file",
+      "title": "14B: Copy One File to Another",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "14B",
+        "Files",
+        "IO"
+      ],
+      "statement": "Practice C File I/O (`fopen`, `fgetc`, `fputc`, `fclose`) by writing stdin text into `source.txt`, copying character-by-character from `source.txt` to `dest.txt`, then reading `dest.txt` back and printing it to stdout.",
+      "inputFormat": "Multi-line text to write into source.txt.",
+      "outputFormat": "Exact contents read back from dest.txt.",
+      "constraints": "Input <= 5000 characters",
+      "hint": "Copy loop pattern for viva: int ch; while ((ch = fgetc(src)) != EOF) fputc(ch, dst);",
+      "starterCode": "#include <stdio.h>\n\nint main(void) {\n    FILE *src = fopen(\"source.txt\", \"w\");\n    if (!src) return 1;\n    int ch;\n    while ((ch = getchar()) != EOF) fputc(ch, src);\n    fclose(src);\n\n    // Copy source.txt -> dest.txt using fgetc/fputc\n    // Read dest.txt and print to stdout\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "Hello File IO!\nLine two.\n",
+          "expected": "Hello File IO!\nLine two.",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "Copy this exact text.\n",
+          "expected": "Copy this exact text.",
+          "hidden": false
+        },
+        {
+          "label": "Multi-line",
+          "input": "A\nB\nC\nD\n",
+          "expected": "A\nB\nC\nD",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "15a-command-line-args",
+      "title": "15A: Command Line Arguments (Sum & Count)",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "15A",
+        "CLI",
+        "Basics"
+      ],
+      "statement": "Write a program using `int main(int argc, char *argv[])` that reads integer command-line arguments (`argv[1]` .. `argv[argc - 1]`), prints how many arguments were passed (`argc - 1`), and prints their sum.\n\nNote: When you click **Submit**, this judge passes real CLI arguments directly to your compiled binary!",
+      "inputFormat": "Command-line integer arguments passed via argv[1], argv[2], ..., argv[argc-1]. (No stdin needed.)",
+      "outputFormat": "Two lines:\nArgs = <argc - 1>\nSum = <sum>",
+      "constraints": "0 <= argc - 1 <= 100",
+      "hint": "argv[0] is the program name! User arguments start at index 1. Convert strings to integers with atoi(argv[i]) from <stdlib.h>.",
+      "starterCode": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(int argc, char *argv[]) {\n    int count = argc - 1;\n    long long sum = 0;\n\n    // Loop i from 1 to argc - 1 and add atoi(argv[i])\n\n    printf(\"Args = %d\\nSum = %lld\\n\", count, sum);\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "args": [
+            "10",
+            "20",
+            "30"
+          ],
+          "input": "",
+          "expected": "Args = 3\nSum = 60",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "args": [
+            "5",
+            "-2",
+            "7",
+            "10"
+          ],
+          "input": "",
+          "expected": "Args = 4\nSum = 20",
+          "hidden": false
+        },
+        {
+          "label": "No Args",
+          "input": "",
+          "expected": "Args = 0\nSum = 0",
+          "hidden": true
+        },
+        {
+          "label": "Single Arg",
+          "args": [
+            "42"
+          ],
+          "input": "",
+          "expected": "Args = 1\nSum = 42",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "15b-preprocessor-directives",
+      "title": "15B: Preprocessor Directives",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "15B",
+        "Preprocessor"
+      ],
+      "statement": "Use preprocessor directives (`#define`, macro functions, and `#ifdef`) to compute:\n- `PI` defined as `3.14159`\n- Macro `SQUARE(x)` defined as `((x) * (x))`\n- Macro `MAX(a, b)` defined as `((a) > (b) ? (a) : (b))`\n- Area of a circle with radius r: `PI * SQUARE(r)`",
+      "inputFormat": "Three numbers: r a b (radius r, and two integers a, b).",
+      "outputFormat": "Three lines:\nArea = <area rounded to 2 decimals>\nSquare = <SQUARE(a)>\nMax = <MAX(a, b)>",
+      "constraints": "0 <= r <= 1000, -1000 <= a, b <= 1000",
+      "hint": "Always wrap macro parameters AND the full expression in parentheses: #define SQUARE(x) ((x) * (x)) so SQUARE(2 + 3) gives 25 instead of 2 + 3 * 2 + 3 = 11!",
+      "starterCode": "#include <stdio.h>\n\n#define PI 3.14159\n#define SQUARE(x) ((x) * (x))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nint main(void) {\n    double r;\n    int a, b;\n    if (scanf(\"%lf %d %d\", &r, &a, &b) != 3) return 0;\n\n    // Print Area, Square, and Max using macros\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "5 4 9\n",
+          "expected": "Area = 78.54\nSquare = 16\nMax = 9",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "1 7 -3\n",
+          "expected": "Area = 3.14\nSquare = 49\nMax = 7",
+          "hidden": false
+        },
+        {
+          "label": "Zero Radius",
+          "input": "0 -6 -2\n",
+          "expected": "Area = 0.00\nSquare = 36\nMax = -2",
+          "hidden": true
+        },
+        {
+          "label": "Fractional Radius",
+          "input": "2.5 10 10\n",
+          "expected": "Area = 19.63\nSquare = 100\nMax = 10",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "15c-user-defined-header",
+      "title": "15C: User-Defined Header File (Simulated)",
+      "difficulty": "Easy",
+      "points": 75,
+      "timeLimitMs": 2000,
+      "tags": [
+        "15C",
+        "Preprocessor",
+        "Functions"
+      ],
+      "statement": "Demonstrate a user-defined header file pattern using include guards (`#ifndef MYMATH_H` / `#define MYMATH_H` / `#endif`).\n\nProvide functions `myAdd(a, b)`, `myMul(a, b)`, and `myCube(a)` inside the header guard section.\n\n*(Lab external tip: on disk, put the guarded block into `mymath.h` and write `#include \"mymath.h\"` in `main.c`!)*",
+      "inputFormat": "Two space-separated integers: a b.",
+      "outputFormat": "Three lines:\nAdd = <a + b>\nMul = <a * b>\nCube = <a^3>",
+      "constraints": "-1000 <= a, b <= 1000",
+      "hint": "Include guards prevent \"multiple definition\" errors if a header file is included more than once in a project.",
+      "starterCode": "#include <stdio.h>\n\n/* --- In the lab exam, save this block as mymath.h and use #include \"mymath.h\" --- */\n#ifndef MYMATH_H\n#define MYMATH_H\n\nstatic int myAdd(int a, int b) { return a + b; }\nstatic int myMul(int a, int b) { return a * b; }\nstatic long long myCube(int a) { return (long long)a * a * a; }\n\n#endif\n/* ------------------------------------------------------------------------------- */\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 0;\n\n    // Call myAdd, myMul, myCube\n\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "label": "Sample 1",
+          "input": "3 4\n",
+          "expected": "Add = 7\nMul = 12\nCube = 27",
+          "hidden": false
+        },
+        {
+          "label": "Sample 2",
+          "input": "-5 6\n",
+          "expected": "Add = 1\nMul = -30\nCube = -125",
+          "hidden": false
+        },
+        {
+          "label": "Zero",
+          "input": "0 10\n",
+          "expected": "Add = 10\nMul = 0\nCube = 0",
+          "hidden": true
+        },
+        {
+          "label": "Large",
+          "input": "100 20\n",
+          "expected": "Add = 120\nMul = 2000\nCube = 1000000",
+          "hidden": true
+        }
+      ]
+    }
+  ]
+}
